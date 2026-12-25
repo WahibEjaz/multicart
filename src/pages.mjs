@@ -37,7 +37,7 @@ function page({ path, title, about, body, script, shelf = '', image = 'share.jpg
     </nav>
   </div></header>
   <main id="main">${body}</main>
-  <footer><div class="wrap"><p>Multicart, made by <a href="https://wahibejaz.vercel.app">Wahib Ejaz</a></p><p><a href="https://github.com/WahibEjaz/multicart">Code on GitHub</a></p></div></footer>
+  <footer><div class="wrap"><p>Multicart, made by <a href="https://wahib-ejaz-portfolio.vercel.app">Wahib Ejaz</a></p><p><a href="https://github.com/WahibEjaz/multicart">Code on GitHub</a></p></div></footer>
 </body>
 </html>
 `
