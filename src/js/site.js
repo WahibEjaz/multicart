@@ -34,4 +34,10 @@ if (menu) {
     links[next].tabIndex = 0
     links[next].focus()
   })
+  // At the top of the page the first arrow key goes into the list. Further down the keys scroll as always.
+  document.addEventListener('keydown', event => {
+    if (!event.key.startsWith('Arrow') || document.activeElement !== document.body || scrollY > 40 || menu.getBoundingClientRect().top > innerHeight - 80) return
+    event.preventDefault()
+    links.find(link => link.tabIndex === 0).focus()
+  })
 }
