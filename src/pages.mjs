@@ -57,7 +57,7 @@ const home = () => page({
     </div>
     <div class="shell">
       <div class="screen">
-        <p><span class="keys">Choose with the arrow keys</span><span class="touch">Tap a game to play</span></p>
+        <p><span class="by-key">Choose with the arrow keys</span><span class="by-touch">Tap a game to play</span></p>
         <ol data-menu>${GAMES.map(({ id, name, shelf, number }) => `<li><a class="${shelf}" href="/play/${id}/"><span>${String(number).padStart(2, '0')}</span>${name}</a></li>`).join('')}</ol>
       </div>
       <span class="grip" aria-hidden="true"></span>
