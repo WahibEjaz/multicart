@@ -1,0 +1,16 @@
+{
+  "name": "multicart",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  },
+  "dependencies": {
+    "@fontsource-variable/rubik": "^5.3.1",
+    "@phosphor-icons/core": "^2.1.1",
+    "esbuild": "^0.28.2",
+    "firebase": "^13.5.1"
+  }
+}
