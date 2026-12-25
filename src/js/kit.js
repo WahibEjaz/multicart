@@ -17,8 +17,9 @@ export function el(tag, props = {}, ...children) {
   const node = document.createElement(tag)
   for (const [name, value] of Object.entries(props)) {
     if (name === 'class') node.className = value
+    else if (name === 'style') node.style.cssText = value // a style attribute is refused by the Content-Security-Policy
     else if (name.startsWith('on')) node.addEventListener(name.slice(2), value)
-    else if (name in node && name !== 'style') node[name] = value
+    else if (name in node) node[name] = value
     else node.setAttribute(name, value)
   }
   node.append(...children)
