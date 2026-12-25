@@ -1,7 +1,7 @@
 // Players and scores in Firebase
 import { initializeApp } from 'firebase/app'
 import { connectAuthEmulator, createUserWithEmailAndPassword, getAuth, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signOut } from 'firebase/auth'
-import { connectDatabaseEmulator, get, getDatabase, limitToFirst, limitToLast, onValue, orderByChild, query, ref, update } from 'firebase/database'
+import { connectDatabaseEmulator, forceWebSockets, get, getDatabase, limitToFirst, limitToLast, onValue, orderByChild, query, ref, update } from 'firebase/database'
 import { GAMES } from '../list.js'
 import { bests, player } from './scores.js'
 
@@ -14,6 +14,8 @@ const app = initializeApp({
   databaseURL: 'https://codealpha-taskmanager-default-rtdb.firebaseio.com',
 })
 const auth = getAuth(app)
+// WebSockets only. The other way in loads scripts from outside, and the Content-Security-Policy refuses those.
+forceWebSockets()
 const db = getDatabase(app)
 if (process.env.EMULATOR) {
   connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
